@@ -1,10 +1,10 @@
 // View - responsavel apenas por montar o HTML das telas
-var ReservaView = (function () {
+const ReservaView = (function () {
 
   function preencherSelectVagas(select, vagas) {
     select.innerHTML = '<option value="">Selecione a vaga</option>';
-    for (var i = 0; i < vagas.length; i++) {
-      var opcao = document.createElement('option');
+    for (let i = 0; i < vagas.length; i++) {
+      const opcao = document.createElement('option');
       opcao.value = vagas[i].numero;
       opcao.textContent = 'Vaga ' + vagas[i].numero;
       select.appendChild(opcao);
@@ -20,7 +20,7 @@ var ReservaView = (function () {
     }
 
     reservas.forEach(function (r) {
-      var linha = document.createElement('tr');
+      const linha = document.createElement('tr');
       linha.innerHTML =
         '<td>' + r.vaga + '</td>' +
         '<td>' + r.placa + '</td>' +
@@ -30,8 +30,8 @@ var ReservaView = (function () {
         '<td>' + r.modelo + '</td>' +
         '<td>' + r.cor + '</td>';
 
-      var celulaAcao = document.createElement('td');
-      var botao = document.createElement('button');
+      const celulaAcao = document.createElement('td');
+      const botao = document.createElement('button');
       botao.className = 'btn-remover';
       botao.textContent = 'Remover';
       botao.addEventListener('click', function () { aoRemover(r); });
@@ -43,7 +43,7 @@ var ReservaView = (function () {
   }
 
   function renderizarResumo(container, vagas) {
-    var ocupadas = vagas.filter(function (v) { return v.ocupada; }).length;
+    const ocupadas = vagas.filter(function (v) { return v.ocupada; }).length;
     container.innerHTML =
       '<div><span>' + vagas.length + '</span><small>Total de vagas</small></div>' +
       '<div><span>' + ocupadas + '</span><small>Ocupadas</small></div>' +
@@ -59,7 +59,7 @@ var ReservaView = (function () {
     }
 
     vagas.forEach(function (v) {
-      var item = document.createElement('div');
+      const item = document.createElement('div');
       item.className = 'vaga ' + (v.ocupada ? 'ocupada' : 'livre');
       item.innerHTML = 'Vaga ' + v.numero +
         '<small>' + (v.ocupada ? v.reserva.placa : 'Livre') + '</small>';

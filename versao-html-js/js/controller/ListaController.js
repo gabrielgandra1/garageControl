@@ -1,6 +1,6 @@
 // Controller da tela de listagem das vagas cadastradas
 (function () {
-  var tbody = document.getElementById('corpo-tabela');
+  const tbody = document.getElementById('corpo-tabela');
 
   function remover(reserva) {
     if (!confirm('Remover a reserva da vaga ' + reserva.vaga + ' (' + reserva.placa + ')?')) { return; }

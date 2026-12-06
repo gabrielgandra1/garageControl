@@ -1,10 +1,10 @@
 // Model - regras de dados e persistencia das reservas (localStorage)
-var ReservaModel = (function () {
-  var CHAVE = 'garageControl.reservas';
-  var TOTAL_VAGAS = 20;
+const ReservaModel = (function () {
+  const CHAVE = 'garageControl.reservas';
+  const TOTAL_VAGAS = 20;
 
   // Dados ficticios usados na primeira execucao
-  var DADOS_INICIAIS = [
+  const DADOS_INICIAIS = [
     { id: 1, placa: 'ABC1D23', proprietario: 'Ana Souza', apartamento: '101', bloco: 'A', modelo: 'Fiat Argo', cor: 'Branco', vaga: 1 },
     { id: 2, placa: 'EFG4H56', proprietario: 'Bruno Lima', apartamento: '202', bloco: 'A', modelo: 'Honda Civic', cor: 'Preto', vaga: 2 },
     { id: 3, placa: 'HIJ7K89', proprietario: 'Carla Dias', apartamento: '305', bloco: 'B', modelo: 'VW Gol', cor: 'Prata', vaga: 5 },
@@ -13,7 +13,7 @@ var ReservaModel = (function () {
   ];
 
   function ler() {
-    var bruto = localStorage.getItem(CHAVE);
+    const bruto = localStorage.getItem(CHAVE);
     if (bruto === null) {
       gravar(DADOS_INICIAIS);
       return DADOS_INICIAIS.slice();
@@ -26,8 +26,8 @@ var ReservaModel = (function () {
   }
 
   function proximoId(lista) {
-    var maior = 0;
-    for (var i = 0; i < lista.length; i++) {
+    let maior = 0;
+    for (let i = 0; i < lista.length; i++) {
       if (lista[i].id > maior) { maior = lista[i].id; }
     }
     return maior + 1;
@@ -39,8 +39,8 @@ var ReservaModel = (function () {
   }
 
   function buscarPorVaga(numeroVaga) {
-    var lista = ler();
-    for (var i = 0; i < lista.length; i++) {
+    const lista = ler();
+    for (let i = 0; i < lista.length; i++) {
       if (Number(lista[i].vaga) === Number(numeroVaga)) { return lista[i]; }
     }
     return null;
@@ -48,7 +48,7 @@ var ReservaModel = (function () {
 
   // Salva uma nova reserva e devolve o registro criado
   function salvar(reserva) {
-    var lista = ler();
+    const lista = ler();
     reserva.id = proximoId(lista);
     lista.push(reserva);
     gravar(lista);
@@ -57,9 +57,9 @@ var ReservaModel = (function () {
 
   // Remove a reserva pelo id
   function remover(id) {
-    var lista = ler();
-    var restantes = [];
-    for (var i = 0; i < lista.length; i++) {
+    const lista = ler();
+    const restantes = [];
+    for (let i = 0; i < lista.length; i++) {
       if (lista[i].id !== Number(id)) { restantes.push(lista[i]); }
     }
     gravar(restantes);
@@ -68,9 +68,9 @@ var ReservaModel = (function () {
 
   // Monta a situacao de todas as vagas do estacionamento
   function listarVagas() {
-    var vagas = [];
-    for (var n = 1; n <= TOTAL_VAGAS; n++) {
-      var reserva = buscarPorVaga(n);
+    const vagas = [];
+    for (let n = 1; n <= TOTAL_VAGAS; n++) {
+      const reserva = buscarPorVaga(n);
       vagas.push({ numero: n, ocupada: reserva !== null, reserva: reserva });
     }
     return vagas;

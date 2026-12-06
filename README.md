@@ -1,34 +1,50 @@
-# Controle de Estacionamento
+# Controle de Estacionamento (React)
 
-Aplicacao front-end para controle de reserva de vagas de um condominio, feita apenas com HTML, CSS e JavaScript puro (sem frameworks).
+Aplicacao front-end para controle de reserva de vagas de um condominio, desenvolvida com **React** (Vite) e **React Router**.
 
-## Telas
+## Telas e rotas
 
-| Arquivo | Tela |
+| Rota | Tela |
 |---|---|
-| `index.html` | Cadastro de reserva de vaga |
-| `vagas.html` | Listagem das vagas cadastradas (com remocao) |
-| `disponiveis.html` | Vagas disponiveis e mapa geral do estacionamento |
+| `/` | Cadastro de reserva de vaga |
+| `/vagas` | Listagem das vagas cadastradas (com remocao) |
+| `/disponiveis` | Vagas disponiveis e mapa geral do estacionamento |
 
-## Estrutura (padrao MVC)
+## Estrutura (padrao MVVM)
 
 ```
-css/style.css                        estilos de todas as telas
-js/model/ReservaModel.js             dados e regras (listar, salvar, remover)
-js/view/ReservaView.js               montagem do HTML das telas
-js/controller/CadastroController.js  eventos da tela de cadastro
-js/controller/ListaController.js     eventos da tela de listagem
-js/controller/DisponiveisController.js  eventos da tela de disponiveis
+src/
+  models/ReservaModel.js          Model: dados, regras e persistencia (localStorage)
+  viewmodels/ReservaContext.jsx   ViewModel: estado global (useState/Context) e acoes
+  pages/                          Views de cada rota
+    CadastroPage.jsx
+    VagasPage.jsx
+    DisponiveisPage.jsx
+  components/                     Componentes reutilizaveis
+    Header.jsx  Campo.jsx  ReservaForm.jsx  ReservaTable.jsx
+    Popup.jsx   Resumo.jsx  GradeVagas.jsx   VagaCard.jsx
+  styles/global.css
+  App.jsx                         Definicao das rotas
+  main.jsx                        Ponto de entrada (Router + Provider)
 ```
 
-- **Model**: guarda as reservas no `localStorage` e expoe `listar()`, `salvar()`, `remover()`, `listarVagas()` e `listarDisponiveis()`. Na primeira execucao carrega 5 reservas ficticias. O estacionamento tem 20 vagas.
-- **View**: apenas renderiza (tabela, grade de vagas, resumo e select de vagas) e le o formulario.
-- **Controller**: liga eventos da tela aos metodos do Model e View.
+- **Model**: `listar()`, `salvar()`, `remover()` e `montarVagas()`. Na primeira execucao carrega 5 reservas ficticias (nao ha back-end). O estacionamento tem 20 vagas.
+- **ViewModel**: `ReservaProvider` mantem as reservas no estado e expoe `reservas`, `vagas`, `disponiveis`, `salvarReserva` e `removerReserva` pelo hook `useReservas()`.
+- **View**: paginas e componentes apenas exibem os dados e chamam as acoes do ViewModel.
 
 ## Como executar
 
-Abrir o arquivo `index.html` no navegador.
+```bash
+npm install
+npm run dev
+```
+
+Abrir o endereco exibido no terminal (por padrao `http://localhost:5173`).
 
 ## Comportamento do cadastro
 
-Ao clicar em **Salvar**, os dados do formulario sao exibidos no `console.log` e um pop-up confirma o cadastro realizado com sucesso. O select de vagas mostra somente as vagas livres.
+Ao clicar em **Salvar**, os dados do formulario sao exibidos no `console.log` e um pop-up informa que o cadastro foi realizado com sucesso. O select de vagas mostra somente as vagas livres.
+
+## Versao anterior
+
+A versao feita apenas com HTML, CSS e JavaScript puro (desafio anterior) esta na pasta `versao-html-js/`.
