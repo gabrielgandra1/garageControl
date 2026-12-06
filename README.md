@@ -44,7 +44,3 @@ Abrir o endereco exibido no terminal (por padrao `http://localhost:5173`).
 ## Comportamento do cadastro
 
 Ao clicar em **Salvar**, os dados do formulario sao exibidos no `console.log` e um pop-up informa que o cadastro foi realizado com sucesso. O select de vagas mostra somente as vagas livres.
-
-## Versao anterior
-
-A versao feita apenas com HTML, CSS e JavaScript puro (desafio anterior) esta na pasta `versao-html-js/`.
